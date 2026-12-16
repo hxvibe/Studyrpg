@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다섯 개의 문</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 30V14a10 10 0 0 1 20 0v16' fill='%23e0763f' stroke='%23d09a3a' stroke-width='4'/></svg>">
+<style>
+  @font-face{font-family:Hahmlet;font-weight:700;src:url(fonts/hahmlet-korean-700-normal.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:Hahmlet;font-weight:700;src:url(fonts/hahmlet-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2212;font-display:swap}
+  @font-face{font-family:"Song Myung";src:url(fonts/song-myung-korean-400-normal.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"Song Myung";src:url(fonts/song-myung-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF;font-display:swap}
+  :root{color-scheme:dark;--paper:#f2e2bf;--paper2:#e3cb9a;--ink:#3b2616;--soft:#6b4a2c;--wood:#5a3823;--woodD:#3a2216;--brass:#d0983a;--brassL:#f4d487;--red:#a8321f;--teal:#1a7573;
+    --cut:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+  *{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden;background:#3a3350;font:700 18px/1.5 Hahmlet,"Nanum Myeongjo",serif;color:var(--ink);word-break:keep-all}
+  canvas{display:block;position:fixed;inset:0;touch-action:none} [hidden]{display:none!important}
+  button,.btn{font:inherit;color:#fff3d6;background:linear-gradient(168deg,#85583a 0 38%,#6b432a 38% 70%,#573522 70%);border:0;padding:0 22px;min-height:52px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;clip-path:var(--cut);position:relative;transition:filter .16s}
+  button::after,.btn::after{content:"";position:absolute;inset:5px;clip-path:var(--cut);background:var(--brass);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:2px;pointer-events:none}
+  button:hover:not(:disabled),.btn:hover{filter:brightness(1.18)} button:active:not(:disabled),.btn:active{filter:brightness(.9);translate:0 2px} button:disabled{filter:grayscale(.7) brightness(.6);cursor:default}
+  button:focus-visible,.btn:focus-visible{outline:0;filter:brightness(1.3)} button:focus-visible::after,.btn:focus-visible::after{background:#fff6cf;padding:4px}
+  .hot{background:linear-gradient(168deg,#d0553a 0 38%,#a8321f 38% 70%,#8a2415 70%);font-size:21px;min-height:60px;padding:0 30px}
+  .paper{background:linear-gradient(158deg,#f8ecd0 0 24%,transparent 24%),linear-gradient(28deg,#e0c692 0 20%,transparent 20%),linear-gradient(112deg,transparent 0 62%,#ead3a4 62%),var(--paper);clip-path:polygon(0 1.2%,12% 0,31% .9%,55% 0,78% 1.1%,100% 0,99.3% 28%,100% 61%,99.2% 100%,71% 99%,44% 100%,20% 98.9%,.6% 100%,0 70%,.8% 37%)}
+  /* 시작 화면 */
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:clamp(20px,5vw,64px);background:linear-gradient(78deg,rgba(30,19,26,.94) 0 30%,rgba(30,19,26,.55) 58%,transparent 82%)}
+  h1{font:400 clamp(52px,9vw,112px)/1 "Song Myung",serif;margin:0;color:var(--brassL);text-shadow:0 3px 0 #7c4d14,0 8px 24px rgba(0,0,0,.6)}
+  #start p{margin:0;max-width:27em;color:#f7e6c4;font-size:clamp(17px,2vw,20px);text-wrap:pretty} .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  #start .help{color:var(--ink);padding:18px 28px;max-width:660px;font-size:16px} .help b{color:var(--red)} #msg:empty{display:none} #start #msg{color:#ffd0a8}
+  .link{background:none!important;clip-path:none;text-decoration:underline;padding:0 8px;color:#f4d487} .link::after{display:none} #credit{font-size:14px;color:#cdb894} #credit a{color:inherit}
+  /* 화면용 창 */
+  #quest{position:fixed;left:20px;top:20px;width:290px;padding:22px 24px 24px} #quest h2{font:400 34px/1.15 "Song Myung",serif;margin:2px 0 10px} #qn{color:var(--soft);font-size:16px} #qg{list-style:none;margin:0 0 12px;padding:10px 0 0;border-top:2px solid #a77b45} #qg li{padding:3px 0 3px 30px;position:relative} #qg li::before{content:"";position:absolute;left:4px;top:11px;width:11px;height:11px;border:2px solid var(--soft);rotate:45deg} #qg li.ok::before{background:#3d7a38;border-color:#28551f} #qs{margin:0;color:var(--soft);font-size:16px}
+  #tools{position:fixed;right:20px;top:20px;display:flex;gap:8px} #tools button{min-height:46px;padding:0 16px;font-size:16px}
+  #talk{position:fixed;left:50%;bottom:10px;translate:-50% 0;width:min(1060px,calc(100vw - 40px));display:grid;grid-template-columns:auto 1fr auto;gap:8px 20px;align-items:center}
+  #say{padding:18px 30px 14px 124px;min-height:78px;display:flex;align-items:center;font-size:21px;grid-column:1/3} #face{position:absolute;left:-2px;bottom:-4px;width:118px;pointer-events:none} #who{position:absolute;left:124px;top:-13px;background:var(--teal);color:#fff;padding:1px 18px;font-size:16px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%)}
+  #extra{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;justify-content:center} .card{background:var(--paper);color:var(--ink);font-size:22px} .card[aria-pressed=true]{background:#ffce55} .dial{display:inline-flex;gap:10px;align-items:center;background:rgba(40,26,20,.88);color:#fff3d6;padding:8px 16px;clip-path:var(--cut)} .dial b{font-size:26px;min-width:1.8em;text-align:center;color:#ffce55} .dial button{padding:0;width:48px;min-height:48px;font-size:24px}
+  @media(max-width:760px){#quest{width:210px;padding:14px 16px;left:10px;top:10px;font-size:15px} #quest h2{font-size:25px} #tools{right:10px;top:10px;flex-wrap:wrap;justify-content:flex-end;max-width:150px} #talk{bottom:10px;width:calc(100vw - 20px)} #say{padding:20px 14px 14px 84px;font-size:17px;min-height:84px} #face{width:88px} #who{left:80px} .hot{padding:0 18px;font-size:18px}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<canvas id="game"></canvas>
+<section id="hud" hidden>
+  <div id="quest" class="paper"><span id="qn"></span><h2 id="qt"></h2><ul id="qg"></ul><p id="qs"></p></div>
+  <div id="tools"><button id="hprev" aria-label="이전 퀘스트">이전</button><button id="hskip" aria-label="다음 퀘스트로 넘어가기">다음</button><button id="hmute">소리 끄기</button></div>
+  <div id="talk"><div id="extra" hidden></div><div style="position:relative;grid-column:1/3"><div id="say" class="paper"><span id="line" role="status"></span></div><span id="who">틱</span><img id="face" src="img/tic.png" alt=""></div><button id="hfire" class="hot">발사!</button></div>
+</section>
+<section id="start">
+  <h1>다섯 개의 문</h1>
+  <p>시간이 멈춘 세계에서 움직일 수 있는 건 너뿐이야. 포물선을 그려 포탄을 쏘고, 돌이 된 친구들을 깨우자.</p>
+  <p id="loading">세계를 불러오는 중…</p>
+  <div id="choices" hidden style="display:grid;gap:16px">
+    <div class="row"><button id="xr" class="hot" hidden>내 방에서 모험 시작</button><span id="noxr" hidden></span><button id="flat">화면으로 하기</button><a class="btn" href="viewer.html">모델 도감</a><button id="reset" class="link" hidden>처음부터</button></div>
+    <p id="msg" role="status"></p>
+    <div class="paper help"><b>퀘스트</b> 별을 트리거로 잡고 끌기, A로 발사, B로 판을 내 앞에 놓기, 왼쪽 스틱으로 크기 조절. 앞으로 2m쯤 비워 주세요.<br><b>컴퓨터</b> 별을 마우스로 끌거나 화살표 키, 스페이스로 발사.</div>
+    <span id="credit">악기 소리: FluidR3 GM Soundfont (<a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0</a>)로 연주 · <a href="CREDITS.md">전체 출처</a></span>
+  </div>
+</section>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</html>

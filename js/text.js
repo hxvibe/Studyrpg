@@ -1,0 +1,54 @@
+// RPG 화면 요소: 양피지, 리본, 나무 단추와 식. {3/4}는 분수로 그린다.
+import * as THREE from 'three';
+import { frac } from './rules.js';
+export const INK = { paper: '#f2e2bf', paper2: '#e3cb9a', edge: '#a77b45', ink: '#3b2616', soft: '#6b4a2c', wood: '#5a3823', brass: '#d0983a', brassL: '#f4d487', red: '#a8321f', teal: '#1a7573', gold: '#b06f10', cream: '#fff3d6' };
+export const M = '−';
+const font = (s, w) => w === 'title' ? `400 ${s}px "Song Myung","Nanum Myeongjo",serif` : `700 ${s}px "Hahmlet","Nanum Myeongjo","Noto Serif KR",serif`;
+export async function loadFonts() { try { await Promise.all(['700 40px Hahmlet', '400 40px "Song Myung"'].map(f => document.fonts.load(f, '가힣y=0²'))); } catch { } }
+
+const FR = /(\{\d+\/\d+\})/, F1 = /^\{(\d+)\/(\d+)\}$/;
+export function measure(g, t, s, w) { let x = 0; for (const k of t.split(FR)) { const f = k.match(F1); if (f) { g.font = font(s * .62, w); x += Math.max(g.measureText(f[1]).width, g.measureText(f[2]).width) + s * .26; } else { g.font = font(s, w); x += g.measureText(k).width; } } return x; }
+export function drawText(g, t, x, y, s, color, w, align = 'left') {   // y는 글자 세로 가운데
+  const W = measure(g, t, s, w); if (align === 'center') x -= W / 2; if (align === 'right') x -= W; g.fillStyle = color; g.textBaseline = 'middle'; g.textAlign = 'left';
+  for (const k of t.split(FR)) { const f = k.match(F1); if (f) { g.font = font(s * .62, w); const a = g.measureText(f[1]).width, b = g.measureText(f[2]).width, m = Math.max(a, b); g.fillText(f[1], x + s * .13 + (m - a) / 2, y - s * .37); g.fillText(f[2], x + s * .13 + (m - b) / 2, y + s * .42); g.fillRect(x + s * .08, y - s * .03, m + s * .10, s * .06); x += m + s * .26; } else { g.font = font(s, w); g.fillText(k, x, y); x += g.measureText(k).width; } } return W;
+}
+export function fit(g, t, s, maxW, w) { while (s > 10 && measure(g, t, s, w) > maxW) s *= .95; return s; }
+export function wrap(g, t, s, maxW, w) { const out = []; let line = ''; for (const word of t.split(' ')) { const n = line ? line + ' ' + word : word; if (measure(g, n, s, w) > maxW && line) { out.push(line); line = word; } else line = n; } if (line) out.push(line); return out; }
+const abs = v => { const [n, d] = frac(Math.abs(v)); return d === 1 ? String(n) : `{${n}/${d}}`; }, dec = v => String(Math.round(v * 100) / 100), coef = v => abs(v) === '1' ? '' : abs(v);
+export const vertexForm = c => `y = ${M}${coef(c.a)}(x${M}${dec(c.p)})²+${dec(c.q)}`;
+export const expanded = c => `y = ${M}${coef(c.a)}x²+${coef(-2 * c.a * c.p)}x`;
+
+const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+function poly(g, p) { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); }
+// 가장자리가 해진 양피지. 안쪽은 옅은 삼각면으로 채워 로우폴리 모델과 어울리게 한다
+export function parch(g, x, y, w, h, { seed = 5, rag = 7, step = 58, burn = true } = {}) {
+  const r = rnd(seed), p = [], side = (x0, y0, x1, y1) => { const n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / step)); for (let i = 0; i < n; i++) { const t = i / n, j = i ? 1 : .4; p.push([x0 + (x1 - x0) * t + (r() - .5) * rag * 2 * j, y0 + (y1 - y0) * t + (r() - .5) * rag * 2 * j]); } }; side(x, y, x + w, y); side(x + w, y, x + w, y + h); side(x + w, y + h, x, y + h); side(x, y + h, x, y);
+  g.save(); poly(g, p); g.fillStyle = INK.paper; g.fill(); g.clip(); const nx = Math.max(2, Math.round(w / 130)), ny = Math.max(2, Math.round(h / 130)), P = []; for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) P.push([x + w * (i + (r() - .5) * .6 * (i % nx ? 1 : 0)) / nx, y + h * (j + (r() - .5) * .6 * (j % ny ? 1 : 0)) / ny]);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; for (const q of [[a, a + 1, a + nx + 2], [a, a + nx + 2, a + nx + 1]]) { const v = r(); g.fillStyle = v < .5 ? `rgba(176,128,62,${.02 + v * .13})` : `rgba(255,250,232,${(v - .5) * .34})`; poly(g, q.map(k => P[k])); g.fill(); } }
+  if (burn) { g.lineWidth = 26; g.strokeStyle = 'rgba(150,98,45,.20)'; poly(g, p); g.stroke(); g.lineWidth = 12; g.strokeStyle = 'rgba(120,72,30,.30)'; g.stroke(); } g.restore(); poly(g, p); g.lineWidth = 3; g.strokeStyle = INK.edge; g.stroke();
+}
+export function ribbon(g, cx, cy, w, h, t, color = INK.red, s = h * .56) { const x = cx - w / 2, y = cy - h / 2, k = h * .42, dark = 'rgba(0,0,0,.34)'; for (const d of [-1, 1]) { const e = cx + d * w / 2; g.fillStyle = color; poly(g, [[e - d * k * .5, y + h * .2], [e + d * k * 1.7, y + h * .2], [e + d * k * .95, cy + h * .2], [e + d * k * 1.7, y + h * 1.2], [e - d * k * .5, y + h * 1.2]]); g.fill(); g.fillStyle = dark; g.fill(); } g.fillStyle = color; poly(g, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]); g.fill(); g.fillStyle = 'rgba(255,255,255,.13)'; poly(g, [[x, y], [x + w, y], [x + w * .86, y + h * .5], [x + w * .08, y + h * .38]]); g.fill(); g.strokeStyle = 'rgba(255,226,160,.65)'; g.lineWidth = Math.max(2, h * .035); g.beginPath(); g.moveTo(x, y + h * .11); g.lineTo(x + w, y + h * .11); g.moveTo(x, y + h * .89); g.lineTo(x + w, y + h * .89); g.stroke(); drawText(g, t, cx, cy + s * .04, fit(g, t, s, w * .9, 'title'), '#fff3d6', 'title', 'center'); }
+export function star(g, x, y, r, on) { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; p.push([x + Math.cos(a) * q, y + Math.sin(a) * q]); } poly(g, p); g.fillStyle = on ? '#e9a51f' : 'rgba(107,74,44,.18)'; g.fill(); if (on) for (let i = 0; i < 10; i += 2) { poly(g, [p[i], p[(i + 1) % 10], [x, y]]); g.fillStyle = '#ffd566'; g.fill(); } poly(g, p); g.lineWidth = Math.max(2, r * .09); g.strokeStyle = on ? '#8a5410' : 'rgba(107,74,44,.5)'; g.lineJoin = 'round'; g.stroke(); }
+export function check(g, x, y, s, on) { g.lineWidth = s * .09; g.strokeStyle = INK.soft; poly(g, [[x, y - s * .42], [x + s * .42, y], [x, y + s * .42], [x - s * .42, y]]); g.fillStyle = on ? '#cfe3c2' : 'rgba(255,255,255,.35)'; g.fill(); g.stroke(); if (on) { g.strokeStyle = '#2d6a2b'; g.lineWidth = s * .17; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - s * .2, y); g.lineTo(x - s * .04, y + s * .2); g.lineTo(x + s * .34, y - s * .34); g.stroke(); } }
+export function rule(g, x, y, w) { g.strokeStyle = INK.edge; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w / 2 - 18, y); g.moveTo(x + w / 2 + 18, y); g.lineTo(x + w, y); g.stroke(); poly(g, [[x + w / 2, y - 9], [x + w / 2 + 9, y], [x + w / 2, y + 9], [x + w / 2 - 9, y]]); g.fillStyle = INK.edge; g.fill(); }
+
+export class Panel {
+  constructor(w, h, px = 900) { this.c = document.createElement('canvas'); this.c.width = px; this.c.height = Math.round(px * h / w); this.g = this.c.getContext('2d'); this.tex = new THREE.CanvasTexture(this.c); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8; this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, side: THREE.DoubleSide, toneMapped: false })); this.w = w; this.h = h; }
+  draw(fn) { const { g, c } = this; g.clearRect(0, 0, c.width, c.height); fn(g, c.width, c.height); this.tex.needsUpdate = true; return this; }
+}
+const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b432a, flatShading: true, roughness: .9 }), brassMat = new THREE.MeshStandardMaterial({ color: 0xd0983a, flatShading: true, roughness: .42, metalness: .15 });
+// 실제로 눌리는 나무와 놋쇠 단추
+export class Button extends Panel {
+  constructor(w, h, label, onClick, kind = 'wood') {
+    super(w, h, Math.round(w * 1900)); Object.assign(this, { label, onClick, kind, enabled: true, hover: false, push: 0, icon: null }); const face = this.mesh, g = new THREE.Group(), D = .022, cut = (W, H, d, b) => { const s = new THREE.Shape(), x = W / 2, y = H / 2, k = Math.min(.016, H * .2); s.moveTo(-x + k, -y); s.lineTo(x - k, -y); s.lineTo(x, -y + k); s.lineTo(x, y - k); s.lineTo(x - k, y); s.lineTo(-x + k, y); s.lineTo(-x, y - k); s.lineTo(-x, -y + k); return new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 1 }); };
+    this.base = new THREE.Mesh(cut(w + .012, h + .012, .008, .004), brassMat); this.cap = new THREE.Group(); const body = new THREE.Mesh(cut(w - .012, h - .012, D, .005), woodMat); face.geometry = new THREE.PlaneGeometry(w - .010, h - .010); face.position.z = D + .0062; this.cap.add(body, face); this.cap.position.z = .006; g.add(this.base, this.cap); this.mesh = g; this.hit = body; body.userData.button = this; this.paint();
+  }
+  set(o) { let ch = false; for (const k in o) if (this[k] !== o[k]) { this[k] = o[k]; ch = true; } if (ch) this.paint(); return this; }
+  update(dt) { this.push = Math.max(0, this.push - dt * 4); const t = this.hover && this.enabled ? .010 : .006; this.cap.position.z += ((this.push > 0 ? -.010 : t) - this.cap.position.z) * Math.min(1, dt * 22); }
+  paint() {
+    const K = { wood: ['#6b432a', '#85583a', INK.cream], fire: ['#a8321f', '#c8452c', '#fff1d0'], card: [INK.paper, '#fff6df', INK.ink], picked: ['#ffce55', '#ffdb7d', INK.ink] }[this.kind], hot = this.hover && this.enabled;
+    this.draw((g, w, h) => { const k = h * .14, p = [[k, 0], [w - k, 0], [w, k], [w, h - k], [w - k, h], [k, h], [0, h - k], [0, k]]; poly(g, p); g.fillStyle = K[hot ? 1 : 0]; g.fill(); g.save(); g.clip(); for (const [q, a] of [[[[0, 0], [w, 0], [w * .7, h * .5], [w * .1, h * .42]], .12], [[[w, 0], [w, h], [w * .7, h * .5]], -.10], [[[0, h], [w, h], [w * .7, h * .5], [w * .1, h * .42]], -.14]]) { poly(g, q); g.fillStyle = a > 0 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${-a})`; g.fill(); } g.restore(); const i = h * .085; poly(g, p.map(([x, y]) => [i + x * (w - 2 * i) / w, i + y * (h - 2 * i) / h])); g.lineWidth = Math.max(3, h * .035); g.strokeStyle = hot ? '#ffe9a8' : INK.brass; g.stroke();
+      if (this.icon) { g.fillStyle = K[2]; g.strokeStyle = K[2]; this.icon(g, w / 2, h / 2, h * .26); } else drawText(g, this.label, w / 2, h * .52, fit(g, this.label, h * .46, w * .84), K[2], undefined, 'center'); if (!this.enabled) { poly(g, p); g.fillStyle = 'rgba(40,28,20,.58)'; g.fill(); } });
+  }
+}
+export const ICON = { left: (g, x, y, r) => { poly(g, [[x + r * .7, y - r], [x - r * .9, y], [x + r * .7, y + r]]); g.fill(); }, right: (g, x, y, r) => { poly(g, [[x - r * .7, y - r], [x + r * .9, y], [x - r * .7, y + r]]); g.fill(); }, sound: on => (g, x, y, r) => { poly(g, [[x - r, y - r * .35], [x - r * .5, y - r * .35], [x + r * .1, y - r * .9], [x + r * .1, y + r * .9], [x - r * .5, y + r * .35], [x - r, y + r * .35]]); g.fill(); g.lineWidth = r * .24; g.beginPath(); if (on) { g.arc(x + r * .1, y, r * .62, -.8, .8); g.moveTo(x + r * .1 + Math.cos(.8) * r * 1.05, y - Math.sin(.8) * r * 1.05); g.arc(x + r * .1, y, r * 1.05, -.8, .8); } else { g.moveTo(x + r * .45, y - r * .4); g.lineTo(x + r * 1.15, y + r * .4); g.moveTo(x + r * 1.15, y - r * .4); g.lineTo(x + r * .45, y + r * .4); } g.stroke(); } };

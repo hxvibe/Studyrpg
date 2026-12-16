@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다섯 개의 문 - 모델 보기</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;font:16px/1.5 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#2b2a3a;color:#f4efe4;display:grid;grid-template-columns:280px 1fr;height:100vh;height:100dvh}
+  nav{overflow:auto;background:#1f1e2b;padding:12px}
+  h1{font-size:18px;margin:4px 4px 10px} h2{font-size:14px;margin:16px 4px 4px;color:#d9b47c;font-weight:600}
+  nav button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:7px 8px;border-radius:6px;cursor:pointer}
+  nav button:hover{background:#34324a} nav button[aria-current=true]{background:#d9822b;color:#1f1409}
+  main{position:relative;min-width:0} canvas{display:block;width:100%;height:100%}
+  #bar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px}
+  #bar button{background:#3b3953;color:inherit;border:0;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer} #bar button[aria-pressed=true]{background:#d9822b;color:#1f1409}
+  #info{position:absolute;left:20px;top:14px} #info b{font-size:22px;display:block}
+  button:focus-visible{outline:3px solid #ffe58a;outline-offset:2px}
+  @media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:38vh 1fr}}
+</style>
+<nav><h1>모델 보기</h1><div id="list"></div></nav>
+<main><canvas id="c"></canvas><div id="info"></div><div id="bar"></div></main>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {OrbitControls} from './vendor/OrbitControls.js';
+const KO={idle:'대기',walk:'걷기',wake:'깨어남',happy:'기쁨',roll:'구르기',sing:'노래',nibble:'갉아먹기',wave:'손 흔들기',greet:'인사',talk:'말하기',smash:'내려치기',slam:'내려치기',hit:'맞음',awaken:'깨어남',throw:'던지기',armor_break:'갑옷 깨짐',cast:'마법',chatter:'떠들기',attack:'공격',stop_time:'시간 멈춤',sad:'슬픔',smile:'미소',fly:'날기',surprise:'놀람',point:'가리키기',cheer:'응원',hide:'숨기',fire:'발사',open:'열기',close:'닫기',ring:'울리기',tick:'한 칸 돌기',spin:'돌기',beat:'뛰기',turn:'톱니 돌기'};
+const $=s=>document.querySelector(s), canvas=$('#c');
+const r=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true}); r.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x8f93a8);
+scene.add(new THREE.HemisphereLight(0xdfe6ff,0x8a7a6a,1.9)); const sun=new THREE.DirectionalLight(0xfff0d8,2.4); sun.position.set(-2,3,2.5); scene.add(sun);
+const cam=new THREE.PerspectiveCamera(35,1,.005,60), ctl=new OrbitControls(cam,canvas); ctl.enableDamping=true;
+const loader=new GLTFLoader(), clock=new THREE.Clock(); let cur,mixer;
+function fit(o,k=1.5){const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();ctl.target.copy(c);cam.position.copy(c).add(new THREE.Vector3(-.38,.28,.88).normalize().multiplyScalar(s*k));cam.near=s/100;cam.updateProjectionMatrix();ctl.update()}
+async function show(m,btn){
+  const g=await loader.loadAsync(`models/${m.id}.glb`); if(cur)scene.remove(cur); cur=g.scene; scene.add(cur); mixer=new THREE.AnimationMixer(cur); fit(cur);
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b===btn)); $('#info').innerHTML='<b></b><span></span>'; $('#info b').textContent=m.ko; $('#info span').textContent=`${m.id} · 삼각형 ${m.tris.toLocaleString()}개 · ${m.size.map(x=>Math.round(x*100)).join(' × ')}cm`;
+  const bar=$('#bar'); bar.replaceChildren(); let act;
+  const play=(c,b)=>{const a=mixer.clipAction(c),loop=m.clips[c.name].loop; mixer.stopAllAction(); a.reset(); a.setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce); a.clampWhenFinished=true; a.play(); act=a; bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  g.animations.forEach((c,i)=>{const b=document.createElement('button'); b.textContent=KO[c.name]||c.name; b.onclick=()=>play(c,b); bar.append(b); if(!i)play(c,b)});
+}
+const man=await (await fetch('models/manifest.json')).json(); let g0='';
+man.models.forEach((m,i)=>{if(m.group!==g0&&!m.id.startsWith('R')){g0=m.group;const h=document.createElement('h2');h.textContent=m.group;$('#list').append(h)} else if(m.id.startsWith('R01')){const h=document.createElement('h2');h.textContent='조립된 완성체';$('#list').append(h)}
+  const b=document.createElement('button'); b.textContent=m.ko; b.onclick=()=>show(m,b); $('#list').append(b); if(m.id===(location.hash.slice(1)||'A07_sand_fox'))show(m,b)});
+function size(){const e=canvas.parentElement;r.setSize(e.clientWidth,e.clientHeight,false);cam.aspect=e.clientWidth/e.clientHeight;cam.updateProjectionMatrix()} addEventListener('resize',size); size();
+if(!location.search.includes('test')) r.setAnimationLoop(()=>{mixer?.update(clock.getDelta());ctl.update();r.render(scene,cam)});
+// 시험용: 한 동작을 여러 시점으로 뽑는다
+window.strip=async(id,clip,n,w=170,view=[-.5,.22,.85])=>{const g=await loader.loadAsync(`models/${id}.glb`);if(cur)scene.remove(cur);cur=g.scene;scene.add(cur);mixer=new THREE.AnimationMixer(cur);const c=g.animations.find(a=>a.name===clip),a=mixer.clipAction(c);a.setLoop(THREE.LoopOnce);a.clampWhenFinished=true;const b0=new THREE.Box3().setFromObject(cur);a.play();
+  r.setPixelRatio(1);r.setSize(w,w,false);cam.aspect=1;const ctr=b0.getCenter(new THREE.Vector3()),s=b0.getSize(new THREE.Vector3()).length();cam.position.copy(ctr).add(new THREE.Vector3(...view).normalize().multiplyScalar(s*(view[3]||2.05)));cam.near=s/50;cam.lookAt(ctr);cam.updateProjectionMatrix();
+  const o=document.createElement('canvas');o.width=w*n;o.height=w;const x=o.getContext('2d');for(let i=0;i<n;i++){mixer.setTime(c.duration*i/(n-1)*.9999);r.render(scene,cam);x.drawImage(canvas,i*w,0)}return o.toDataURL('image/jpeg',.85)};
+window.ready=true;
+</script>
+</html>

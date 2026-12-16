@@ -1,0 +1,803 @@
+다섯 개의 문 (가제)
+클로드용 3D 모델 프롬프트 모음
+
+모델 파일 총 91개. 움직이는 부분은 따로 만들도록 나눠서 세었다.
+
+================================================================
+사용법
+================================================================
+
+1) A 묶음 10개는 이미 만들었다. (다섯개의문_모델_A묶음.zip)
+   발사 시험(1단계)이 재미있는지 확인한 뒤 B 묶음으로 넘어간다.
+
+2) 클로드는 블렌더 코드로 모델을 만든다.
+   블렌더가 연결된 대화에서 이렇게 한다.
+     가) A묶음_미리보기.png와 build_a.py를 첨부한다. 스타일 기준이 된다.
+     나) 아래 '공통 지시문'을 먼저 붙여 넣는다.
+     다) 만들 모델의 프롬프트를 크기, 삼각형 수와 함께 붙여 넣는다.
+   한 번에 3~5개씩 맡기고, 결과를 본 뒤 다음으로 넘어간다.
+
+3) 공통 지시문 (그대로 복사)
+
+   첨부한 그림과 build_a.py의 스타일에 맞춰 블렌더에서 로우폴리 모델을 만들어 줘.
+   - build_a.py의 색 이름과 부품 함수를 그대로 쓰고, 필요한 색만 추가해.
+   - 플랫 셰이딩, 텍스처 없음. 색은 재질로 구분하고 모델 하나에 8개까지.
+   - 1단위는 1m. 앞면은 -Y, 위는 +Z. 적힌 크기와 삼각형 수를 지켜.
+   - 바닥에 놓는 물건은 원점을 바닥 가운데에, 움직이는 부품은 회전축에 둬.
+   - 글자와 숫자는 넣지 말고, 글을 띄울 면은 평평하게 비워 둬.
+   - 내 장면은 지우지 말고 새 장면에 만들어.
+   - 앞과 뒤를 그림으로 뽑아 확인하고, 떠 있거나 파묻힌 부품을 고쳐.
+   - 모델마다 GLB 파일 하나로 내보내고 삼각형 수와 크기를 알려 줘.
+
+4) 다른 3D 생성 AI를 쓸 때도 '프롬프트' 아래의 영어를 그대로 쓸 수 있다.
+   원하지 않는 것을 적는 칸(negative prompt)에는 이 문장을 넣는다.
+   realistic, photorealistic, text, letters, numbers, logo, watermark,
+   extra limbs, thin fragile parts, multiple objects, background scene
+
+5) 결과 검사
+   [ ] 크기와 앞쪽 방향이 맞는가
+   [ ] 움직일 부분이 붙어 있지 않은가
+   [ ] 글자를 띄울 면이 비어 있는가
+   [ ] 1m 떨어져서도 무엇인지 알아볼 수 있는가
+
+================================================================
+묶음 안내
+================================================================
+
+  A. 첫 완성판               10개  3단계
+  B. 좌표 사막 - 무기와 보스      13개  4단계
+  C. 내 방 기지              21개  5단계
+  D. 메아리 숲 (영어)           9개  6단계
+  E. 번개 협곡 (과학)          15개  6단계
+  F. 모래시계 유적 (역사)         9개  6단계
+  G. 거울 도서관 (국어)          9개  6단계
+  H. 최종장 - 시계탑            5개  마지막
+
+
+================================================================
+A. 첫 완성판  (3단계, 10개)
+================================================================
+가장 먼저 만들 것. 이 10개만 있으면 스테이지 10개를 할 수 있다.
+
+[A01] 대포 받침
+  쓰임      바닥에 놓는 대포의 아래쪽
+  크기      폭 35cm
+  삼각형    1,500개 이하
+  주의      포신과 따로 만든다. 위쪽 가운데에 포신을 끼울 홈이 필요하다.
+  프롬프트
+A sturdy round cannon base made of sandstone and brass, two upright brackets on top to hold a barrel, small clock gears on the sides, short wide feet, orange and gold palette, empty brackets with no barrel attached. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[A02] 대포 포신
+  쓰임      조준 방향에 따라 위아래로 움직이는 부분
+  크기      길이 40cm
+  삼각형    1,500개 이하
+  주의      받침 없이 포신만. 회전축이 될 양쪽 돌기가 있어야 한다.
+  프롬프트
+A short fat cannon barrel only, brass with sandstone rings, wide flared muzzle, two round pivot pins on both sides, glowing orange energy ring near the muzzle, lying horizontally, no base and no wheels. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[A03] 꼭짓점 손잡이
+  쓰임      손으로 잡고 끄는 조준점
+  크기      지름 8cm
+  삼각형    300개 이하
+  주의      사방에서 똑같이 보이는 모양이어야 잡기 쉽다.
+  프롬프트
+A small glowing eight-pointed star crystal, symmetrical from every side, bright golden core, pale yellow translucent tips, thick and easy to grab, floating magical control handle. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[A04] 포탄
+  쓰임      대포에서 나가는 공
+  크기      지름 10cm
+  삼각형    200개 이하
+  주의      회전이 보이도록 띠 무늬를 넣는다.
+  프롬프트
+A small round cannonball made of amber glass with a brass band around the middle, a tiny glowing gear inside, smooth faceted sphere, warm orange light. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[A05] 벽 블록
+  쓰임      포물선으로 넘어야 하는 벽. 쌓아서 쓴다.
+  크기      가로 50 x 세로 50 x 두께 10cm
+  삼각형    300개 이하
+  주의      위아래가 평평해야 틈 없이 쌓인다.
+  프롬프트
+A square thin desert stone wall slab, perfectly flat top and bottom for stacking, straight edges, carved line border on the front, a few chipped corners, sandy beige with faint orange glowing cracks. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[A06] 돌 껍질
+  쓰임      멈춤이를 감싼 회색 껍질. 맞히면 깨진다.
+  크기      폭 30cm
+  삼각형    800개 이하
+  주의      속이 빈 달걀 모양. 모든 생물에 크기만 바꿔 다시 쓴다.
+  프롬프트
+A hollow egg-shaped shell made of cracked gray stone plates, jagged gaps between plates, dim cold blue light leaking through the gaps, a frozen clock face pattern carved on the front. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[A07] 모래여우
+  쓰임      첫 멈춤이가 깨어난 모습. 책상에 산다.
+  크기      키 25cm
+  삼각형    2,000개 이하
+  주의      굳은 모습은 같은 모델을 코드로 회색 처리하고 돌 껍질을 씌운다.
+  프롬프트
+A tiny cute desert fox with oversized triangular ears, round body, short legs, fluffy tail shaped like a sand wave, warm orange and cream fur, big friendly eyes, a small golden gear on its forehead, standing. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[A08] 틱의 몸
+  쓰임      동료 시계 부엉이
+  크기      키 18cm
+  삼각형    1,800개 이하
+  주의      날개 없이 만든다. 눈의 바늘은 코드로 그린다.
+  프롬프트
+A palm-sized round clockwork owl body without wings, two large blank round clock-dial eyes, small brass beak, copper and teal feathers made of metal plates, a wind-up key on its back, tiny feet, slightly proud expression. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[A09] 틱의 날개
+  쓰임      퍼덕이는 날개 한쪽
+  크기      길이 12cm
+  삼각형    300개 이하
+  주의      한쪽만 만들고 반대쪽은 뒤집어 쓴다.
+  프롬프트
+A single small mechanical owl wing, layered teal and copper metal feathers, round brass joint at the shoulder end, slightly spread, left wing only. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[A10] 차원문 틀
+  쓰임      벽에 열리는 다섯 지역의 문
+  크기      폭 110 x 높이 200cm
+  삼각형    2,100개 이하
+  주의      가운데가 뚫려 있어야 한다. 빛나는 색만 바꿔 5곳에 쓴다.
+  프롬프트
+A tall arched magic doorway frame, empty open center, broken stone blocks held together by brass clock gears, glowing white seams, a round blank clock dial at the top, flat back so it can sit against a wall, neutral gray stone. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+
+================================================================
+B. 좌표 사막 - 무기와 보스  (4단계, 13개)
+================================================================
+보스는 따로 움직이는 부분이 많아 조각으로 나눈다.
+
+[B01] 제곱근 방패
+  쓰임      넓이 공격을 막는 정사각형 방패
+  크기      한 변 45cm
+  삼각형    500개 이하
+  주의      정사각형이어야 한다. 숫자와 기호는 코드로 넣는다.
+  프롬프트
+A perfectly square magic shield, thick brass frame, flat translucent amber glass panel in the center, small gears at the four corners, handle on the back, blank front surface. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[B02] 인수분해 검
+  쓰임      식 골렘을 블록으로 나누는 검
+  크기      길이 80cm
+  삼각형    800개 이하
+  주의      손잡이 굵기는 지름 3~4cm로 맞춘다.
+  프롬프트
+A broad sword whose blade is made of stacked glowing square and rectangular crystal blocks, brass crossguard shaped like a ruler, leather-wrapped grip, golden and orange colors, blunt friendly design. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[B03] 식 골렘
+  쓰임      인수분해 검으로 해체하는 연습용 적
+  크기      키 70cm
+  삼각형    2,000개 이하
+  주의      가슴은 식을 띄울 수 있게 비워 둔다.
+  프롬프트
+A blocky sandstone golem built from square and rectangular tiles, flat blank chest plate, small round glowing eyes, thick short arms and legs, orange light between the tiles, clumsy and friendly look, standing with arms slightly apart. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[B04] 보스 시계판 몸체
+  쓰임      수호자 '멈춘 시계'의 본체
+  크기      지름 150cm
+  삼각형    3,000개 이하
+  주의      바늘, 갑옷, 핵이 없는 몸체만.
+  프롬프트
+A giant round clock guardian body, thick sandstone and brass ring, blank dial face with twelve raised markers, a round empty socket in the center, two heavy stone shoulders on the sides, no clock hands, no armor, desert temple style. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[B05] 보스 시계바늘
+  쓰임      멈춰 있다가 마지막에 도는 바늘
+  크기      길이 60cm
+  삼각형    300개 이하
+  주의      하나만 만들어 크기를 바꿔 긴바늘과 짧은바늘로 쓴다.
+  프롬프트
+A single ornate clock hand, long brass pointer with an arrow tip, round hole at the base for an axle, thin glowing orange line down the middle, flat design. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[B06] 보스 갑옷 조각
+  쓰임      식이 뜨는 갑옷. 여섯 장을 둘러 붙인다.
+  크기      폭 50cm
+  삼각형    500개 이하
+  주의      겉면이 매끈해야 식이 잘 보인다.
+  프롬프트
+A single curved armor plate, smooth blank front surface, dark bronze with golden rim, two broken chain links at the top, slightly bent to fit around a round body. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[B07] 보스 약점 핵
+  쓰임      마지막에 드러나는 약점
+  크기      지름 25cm
+  삼각형    500개 이하
+  프롬프트
+A round glowing clockwork heart, transparent amber crystal sphere with tiny gears inside, brass claws holding it, strong warm light, precious and fragile look. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[B08] 던지는 톱니
+  쓰임      보스가 던지는 넓이 공격
+  크기      한 변 35cm
+  삼각형    400개 이하
+  주의      숫자를 띄울 가운데를 비워 둔다.
+  프롬프트
+A thick square-shaped stone gear, small teeth along all four sides, flat blank center, cracked sandstone with glowing red-orange edges. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[B09] 선인장 고슴도치
+  쓰임      두 번째 깨어난 생물
+  크기      키 20cm
+  삼각형    1,500개 이하
+  프롬프트
+A round baby hedgehog whose spines are a green cactus, a pink flower on its head, tiny paws, sleepy smile, soft green and beige colors, sitting. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[B10] 태엽 도마뱀
+  쓰임      세 번째 깨어난 생물. 벽에 붙는다.
+  크기      길이 30cm
+  삼각형    1,500개 이하
+  주의      배 쪽을 평평하게 해야 벽에 붙는다.
+  프롬프트
+A small flat lizard with sun-colored scales, curled spiral tail like a clock spring, wide round toes, cheerful eyes, orange and turquoise, seen in a crawling pose, flat belly. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[B11] 사막 바위
+  쓰임      문 주변 장식
+  크기      폭 60cm
+  삼각형    400개 이하
+  주의      돌려 가며 여러 개로 쓴다.
+  프롬프트
+A cluster of three floating desert rocks, geometric shapes like cubes and prisms half carved out of sandstone, warm sunset orange shading, thin glowing grid lines on one side. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[B12] 사막 마을 집
+  쓰임      멈춘 마을의 집. 책상 위 크기.
+  크기      폭 30cm
+  삼각형    900개 이하
+  주의      세 채를 돌려 놓으면 마을이 된다.
+  프롬프트
+A tiny desert village house, rounded clay walls, flat roof with a small clock tower chimney, blue wooden door, warm light in the windows, miniature diorama piece. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[B13] 전리품 벽시계
+  쓰임      보스를 깨면 벽에 걸리는 시계. 실제 시각을 보여 준다.
+  크기      지름 30cm
+  삼각형    800개 이하
+  주의      바늘은 '보스 시계바늘'을 작게 줄여 쓴다.
+  프롬프트
+A small round wall clock trophy, sandstone and brass frame, blank dial with twelve raised markers and no hands, tiny shoulder stones on both sides, flat back for wall mounting. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+
+================================================================
+C. 내 방 기지  (5단계, 21개)
+================================================================
+퀘스트, 강화, 상점, 수집에 쓰는 물건. 방이 좁아 보이지 않게 작게 만든다.
+
+[C01] 퀘스트 게시판
+  쓰임      오늘의 퀘스트와 지역 선택. 벽에 건다.
+  크기      폭 90 x 높이 60cm
+  삼각형    1,500개 이하
+  주의      가운데를 비워 둔다. 퀘스트 글은 코드로 띄운다.
+  프롬프트
+A wide wooden quest board for a wall, empty cork center area, thick timber frame with brass corners, a small tiled roof on top, two hanging lanterns at the sides, a tiny owl perch on the roof, flat back. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C02] 퀘스트 종이
+  쓰임      게시판에 붙는 종이. 떼면 퀘스트를 받는다.
+  크기      폭 14 x 높이 18cm
+  삼각형    150개 이하
+  주의      색만 바꿔 다섯 과목에 쓴다.
+  프롬프트
+A single blank parchment notice, slightly curled corners, a round wax seal at the bottom, a brass pin at the top, cream colored, completely empty surface. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C03] 퀘스트 완료 도장
+  쓰임      퀘스트를 끝내면 종이에 직접 찍는 도장
+  크기      높이 10cm
+  삼각형    300개 이하
+  프롬프트
+A chunky hand stamp with a round brass bottom and a wooden handle shaped like a small owl head, warm brown and gold. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C04] 강화 작업대
+  쓰임      스킬을 강화하는 대장간. 책상 위에 놓는다.
+  크기      폭 45cm
+  삼각형    1,800개 이하
+  프롬프트
+A miniature blacksmith workbench, small anvil in the middle, a tiny glowing furnace on the left, tool rack on the right, clockwork gears under the table, dark wood, brass and warm orange fire light. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C05] 강화 망치
+  쓰임      시간 조각을 두드려 강화하는 망치
+  크기      길이 28cm
+  삼각형    400개 이하
+  주의      손잡이 굵기는 지름 3cm 정도.
+  프롬프트
+A short forging hammer, chunky brass head with a glowing hourglass-shaped gem inside, leather-wrapped wooden handle. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C06] 시간 조각
+  쓰임      적을 깨우면 나오는 재화
+  크기      높이 5cm
+  삼각형    100개 이하
+  주의      많이 나오므로 아주 가볍게 만든다.
+  프롬프트
+A small sharp crystal shard shaped like a slice of a clock face, translucent pale gold, glowing edges, very simple geometry. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C07] 시간 조각 병
+  쓰임      모은 조각이 쌓이는 병
+  크기      높이 22cm
+  삼각형    600개 이하
+  주의      속이 비어 있어야 조각이 쌓이는 모습을 넣을 수 있다.
+  프롬프트
+An empty round glass jar with a brass lid shaped like a clock crown, thick clear glass, a thin metal band around the middle, small wooden stand. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C08] 보물상자 몸통
+  쓰임      보스 보상 상자의 아래쪽
+  크기      폭 35cm
+  삼각형    600개 이하
+  주의      뚜껑과 따로 만들어야 열 수 있다.
+  프롬프트
+The bottom half of a small treasure chest without a lid, open and empty inside, dark wood planks, brass edges, gear-shaped lock plate on the front. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C09] 보물상자 뚜껑
+  쓰임      열리는 부분
+  크기      폭 35cm
+  삼각형    400개 이하
+  주의      몸통을 만든 뒤 같은 그림을 참고 이미지로 넣는다.
+  프롬프트
+Only the curved lid of a small treasure chest, dark wood planks, brass edges, two hinges at the back, gear-shaped ornament on top, hollow underside. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C10] 전시 선반
+  쓰임      전리품과 생물을 올려 두는 벽 선반
+  크기      폭 80cm
+  삼각형    700개 이하
+  주의      윗면이 평평해야 한다.
+  프롬프트
+A long wall shelf with a flat empty top, two brass gear-shaped brackets below, light wood, thin glowing line along the front edge, flat back. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C11] 스킬 받침대
+  쓰임      배운 스킬을 골라 장착하는 곳
+  크기      지름 40cm
+  삼각형    900개 이하
+  주의      위에 스킬 아이콘이 떠 있게 한다.
+  프롬프트
+A low round pedestal with five empty shallow sockets arranged in a ring on top, stone and brass, soft white light coming from each socket, small steps around the base. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C12] 기록책
+  쓰임      과목별 기록과 틀린 문제를 보는 책
+  크기      폭 40cm (펼친 크기)
+  삼각형    600개 이하
+  주의      양쪽 페이지를 비워 둔다.
+  프롬프트
+A thick open magic book with completely blank cream pages, leather cover with brass corners, five colored ribbon bookmarks, resting open. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C13] 상점 수레
+  쓰임      상인이 끌고 오는 작은 상점
+  크기      폭 60cm
+  삼각형    2,000개 이하
+  주의      진열대는 비워 둔다.
+  프롬프트
+A small two-wheeled merchant cart, striped teal and cream canopy, three empty display shelves, hanging lantern, wheels shaped like clock gears, cozy wooden build. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C14] 상인 '보따리'
+  쓰임      방 꾸미기 장식을 파는 거북이
+  크기      키 45cm
+  삼각형    2,500개 이하
+  프롬프트
+A cheerful old tortoise merchant standing on two legs, a huge patched backpack shaped like his shell, round glasses, green scarf, short wooden cane, moss and tiny flowers on the backpack, kind smile. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[C15] 틱의 둥지
+  쓰임      틱이 쉬는 자리. 저장 지점으로 쓴다.
+  크기      폭 25cm
+  삼각형    700개 이하
+  프롬프트
+A cozy bird nest built from copper wires, watch springs and soft teal feathers, shallow empty center, small brass bell hanging at the side. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C16] 지역 열쇠
+  쓰임      새 문을 여는 열쇠
+  크기      길이 15cm
+  삼각형    400개 이하
+  주의      보석 색만 바꿔 다섯 지역에 쓴다.
+  프롬프트
+A large old-fashioned brass key, the handle is a round gear with a single faceted white gem in the center, the teeth shaped like clock hands. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C17] 별 배지
+  쓰임      스테이지 별점 표시
+  크기      폭 10cm
+  삼각형    150개 이하
+  프롬프트
+A chunky five-pointed star badge, polished gold with beveled edges, tiny gear pattern around the rim, simple shape. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C18] 화난 멈춤이 뿔
+  쓰임      복수전에 나오는 적에게 씌우는 장식
+  크기      폭 20cm
+  삼각형    300개 이하
+  주의      생물 머리에 얹어 쓴다. 적을 새로 만들 필요가 없다.
+  프롬프트
+A pair of small jagged red crystal horns connected by a thin dark headband, glowing cracks, playful rather than scary. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C19] 조각 등불
+  쓰임      방 장식
+  크기      높이 25cm
+  삼각형    500개 이하
+  프롬프트
+A standing desk lantern, brass cage with a floating glowing crystal shard inside, round handle on top, warm golden light. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C20] 태엽 화분
+  쓰임      방 장식
+  크기      높이 30cm
+  삼각형    600개 이하
+  프롬프트
+A small potted plant with leaves made of green glass and stems of twisted copper spring, terracotta pot with a blank clock dial on the front. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[C21] 미니 천체 모형
+  쓰임      방 장식
+  크기      높이 35cm
+  삼각형    1,000개 이하
+  프롬프트
+A tabletop brass orrery, one glowing yellow sphere in the center, four small colored planets on thin rings, round wooden base. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+
+================================================================
+D. 메아리 숲 (영어)  (6단계, 9개)
+================================================================
+청록과 연두. 소리에 반응해 빛나는 숲.
+
+[D01] 잎사슴
+  쓰임      숲의 깨어난 생물
+  크기      키 30cm
+  삼각형    2,000개 이하
+  프롬프트
+A tiny baby deer with antlers made of glowing green leaves, round fluffy body, teal and lime colors, large gentle eyes, small bell around its neck, standing. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[D02] 메아리 개구리
+  쓰임      숲의 깨어난 생물
+  크기      키 15cm
+  삼각형    1,200개 이하
+  프롬프트
+A small chubby frog with a big translucent throat pouch glowing teal, leaf hat on its head, wide smile, sitting. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[D03] 주문 지팡이
+  쓰임      단어를 외칠 때 드는 지팡이
+  크기      길이 50cm
+  삼각형    600개 이하
+  주의      손잡이 굵기는 지름 3cm 정도.
+  프롬프트
+A short magic wand made of twisted living wood, a teal crystal shaped like a sound wave ripple at the tip, small leaves growing on the handle. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[D04] 단어 구슬
+  쓰임      음성 인식이 안 될 때 던지는 단어
+  크기      지름 12cm
+  삼각형    200개 이하
+  주의      겉을 비워 둔다. 단어는 코드로 띄운다.
+  프롬프트
+A smooth glass orb with a faint teal glow, a thin wooden ring around it, blank clear surface, light mist inside. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[D05] 침묵의 나무 몸통
+  쓰임      영어 지역 보스의 본체
+  크기      키 180cm
+  삼각형    4,000개 이하
+  주의      팔 가지 없이 만든다.
+  프롬프트
+A huge ancient tree guardian trunk with a solemn sleeping face, mouth covered by a thick band of gray vines, dark teal bark, dim leaves on top, wide roots as feet, no arms and no long branches. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[D06] 침묵의 나무 팔
+  쓰임      주문으로 얼리는 팔 가지
+  크기      길이 90cm
+  삼각형    900개 이하
+  주의      한쪽만 만들어 뒤집어 쓴다.
+  프롬프트
+A single long tree-branch arm with a three-fingered wooden hand, dark teal bark, hanging vines, round joint at the shoulder end. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[D07] 소리 버섯
+  쓰임      말하면 빛나는 장식
+  크기      높이 20cm
+  삼각형    400개 이하
+  프롬프트
+A cluster of three glowing mushrooms, caps shaped like small speaker cones, teal stems, lime green light under the caps. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[D08] 메아리 꽃
+  쓰임      듣기 문제를 들려주는 꽃
+  크기      높이 30cm
+  삼각형    500개 이하
+  프롬프트
+A large flower shaped like an old gramophone horn, teal and white petals, curled leaf stem, soft glow from inside. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[D09] 전리품 속삭이는 잎
+  쓰임      보스를 깨면 벽에 걸리는 액자
+  크기      폭 30cm
+  삼각형    500개 이하
+  프롬프트
+A round wooden wall frame holding one large glowing green leaf behind glass, small vines growing over the frame, flat back. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+
+================================================================
+E. 번개 협곡 (과학)  (6단계, 15개)
+================================================================
+보라와 노랑. 부품을 손으로 잡아 잇는 지역.
+
+[E01] 번개 다람쥐
+  쓰임      협곡의 깨어난 생물
+  크기      키 20cm
+  삼각형    1,500개 이하
+  프롬프트
+A small purple squirrel with a big zigzag-shaped fluffy tail glowing yellow at the tip, short round body, curious face, holding nothing, standing on two legs. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[E02] 구름 양
+  쓰임      협곡의 깨어난 생물
+  크기      키 25cm
+  삼각형    1,500개 이하
+  프롬프트
+A round little sheep whose wool is a soft violet storm cloud, tiny yellow sparks in the wool, dark short legs, calm sleepy face, standing. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[E03] 회로 장갑
+  쓰임      전류를 잇는 장갑
+  크기      길이 25cm
+  삼각형    900개 이하
+  주의      속이 비어 있어야 손 위치에 맞춰 씌울 수 있다.
+  프롬프트
+A single chunky protective glove, dark purple leather, copper wires running along the fingers, round yellow power gem on the back of the hand, open cuff, right hand. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E04] 전지
+  쓰임      회로 부품
+  크기      길이 18cm
+  삼각형    300개 이하
+  주의      양극 쪽이 볼록해야 극을 구별할 수 있다.
+  프롬프트
+A chunky cylindrical battery, one end with a raised metal bump, the other end flat, half copper and half dark purple, blank surface. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E05] 전구
+  쓰임      회로 부품. 이으면 켜진다.
+  크기      높이 15cm
+  삼각형    400개 이하
+  프롬프트
+A round clear glass light bulb with a simple filament, brass screw base, two metal contact loops at the bottom sides, unlit. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E06] 저항
+  쓰임      회로 부품
+  크기      길이 15cm
+  삼각형    250개 이하
+  프롬프트
+A chunky electronic resistor component, rounded ceramic body with three plain color bands, thick copper wire ends on both sides. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E07] 스위치
+  쓰임      회로 부품. 손으로 올리고 내린다.
+  크기      폭 15cm
+  삼각형    400개 이하
+  주의      레버가 세워진 상태로 만든다.
+  프롬프트
+A retro knife switch, upright copper lever with a round wooden handle, small stone base, two brass contacts. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E08] 회로 거인 몸통
+  쓰임      과학 지역 보스의 본체
+  크기      키 190cm
+  삼각형    4,000개 이하
+  주의      팔과 심장 없이 만든다.
+  프롬프트
+A towering rock giant body without arms, dark purple stone with broken copper circuit lines across the surface, an empty round socket in the chest, small dark eye lamps, heavy legs, powered-off look. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[E09] 회로 거인 팔
+  쓰임      회로를 이으면 움직이는 팔
+  크기      길이 110cm
+  삼각형    1,200개 이하
+  주의      한쪽만 만들어 뒤집어 쓴다.
+  프롬프트
+A single massive rock arm with a big fist, dark purple stone, broken copper lines along it, round metal joint at the shoulder end. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E10] 회로 거인 심장
+  쓰임      마지막에 켜는 심장
+  크기      지름 25cm
+  삼각형    500개 이하
+  프롬프트
+A round power core, yellow crystal in a copper coil cage, four connector plugs around the edge, electric sparks feeling. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E11] 햇빛 씨앗
+  쓰임      빛의 정원. 빛과 물을 주면 자란다.
+  크기      높이 12cm
+  삼각형    300개 이하
+  프롬프트
+A large plump seed with a tiny sprout on top, two small green leaves, golden glowing stripes on the shell. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E12] 자란 햇빛 나무
+  쓰임      빛의 정원. 다 자란 모습.
+  크기      높이 60cm
+  삼각형    1,200개 이하
+  프롬프트
+A small magical tree with broad flat leaves that look like solar panels, glowing green veins, golden fruit, curved trunk. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E13] 생명의 펌프
+  쓰임      생명의 강. 순환을 돌리는 장치.
+  크기      높이 35cm
+  삼각형    900개 이하
+  주의      진짜 장기처럼 보이지 않게 한다.
+  프롬프트
+A friendly fantasy water pump shaped like a rounded red crystal with four glass pipes coming out, two pipes blue and two pipes red, brass valves, clean and non-realistic. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E14] 별 망원경
+  쓰임      별의 전망대
+  크기      높이 70cm
+  삼각형    1,200개 이하
+  주의      접안부가 눈높이에 오도록 코드로 높이를 맞춘다.
+  프롬프트
+A brass telescope on a wooden tripod, purple lens glass, star-shaped focus knob, slightly tilted upward. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[E15] 전리품 번개 병
+  쓰임      보스를 깨면 선반에 놓인다
+  크기      높이 22cm
+  삼각형    500개 이하
+  프롬프트
+A corked glass bottle with a small yellow lightning bolt floating inside, copper wire wrapped around the neck, dark purple wooden stand. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+
+================================================================
+F. 모래시계 유적 (역사)  (6단계, 9개)
+================================================================
+갈색과 청동색. 실제 유물을 그대로 본뜨지 않은 판타지 유물.
+
+[F01] 흙인형 망아지
+  쓰임      유적의 깨어난 생물
+  크기      키 25cm
+  삼각형    1,500개 이하
+  프롬프트
+A small pony made of warm terracotta clay, simple carved saddle pattern, short sturdy legs, tiny cracks filled with gold, friendly eyes, standing. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[F02] 청동 거북
+  쓰임      유적의 깨어난 생물
+  크기      폭 25cm
+  삼각형    1,500개 이하
+  프롬프트
+A small turtle with an aged bronze shell decorated with raised spiral patterns, green patina, slow gentle expression, walking pose. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[F03] 시간의 모래시계
+  쓰임      사건을 이으면 적이 느려지는 도구
+  크기      높이 25cm
+  삼각형    700개 이하
+  프롬프트
+A handheld hourglass with a bronze frame, glowing golden sand floating in the middle, grip handle on the side, ancient fantasy ornaments. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[F04] 사건 석판
+  쓰임      순서대로 이을 사건 조각
+  크기      폭 25 x 높이 18cm
+  삼각형    250개 이하
+  주의      앞면을 비워 둔다. 사건 이름은 코드로 띄운다.
+  프롬프트
+A flat stone tablet with a smooth blank front, carved border, puzzle-like connector notch on the left and right sides, brown stone with bronze edges. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[F05] 뒤섞인 왕 몸체
+  쓰임      역사 지역 보스의 본체
+  크기      키 180cm
+  삼각형    4,000개 이하
+  주의      왕관 없이 만든다. 특정 나라나 실제 왕처럼 보이지 않게 한다.
+  프롬프트
+A tall fantasy stone king statue guardian, robe assembled from mismatched patterned stone pieces of different colors, calm masked face, bare head without a crown, hands resting on a broken stone staff, not based on any real country. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[F06] 왕관 조각
+  쓰임      바로 이으면 맞춰지는 왕관. 다섯 조각.
+  크기      폭 15cm
+  삼각형    250개 이하
+  주의      하나만 만들어 다섯 번 돌려 쓴다.
+  프롬프트
+A single curved segment of a bronze crown, one pointed tip with a round amber gem, clean broken edges on both sides, one fifth of a full ring. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[F07] 떠 있는 유적 탑
+  쓰임      문 주변 장식
+  크기      높이 50cm
+  삼각형    1,000개 이하
+  프롬프트
+A small floating ruined stone tower, broken in the middle with the upper half hovering above the lower half, bronze bands, dust and golden light between the pieces. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[F08] 시대의 종
+  쓰임      순서를 다 맞추면 울리는 종
+  크기      높이 35cm
+  삼각형    600개 이하
+  프롬프트
+A hanging bronze bell on a simple wooden frame, swirling cloud patterns, green patina, blank smooth band around the middle. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[F09] 전리품 청동 왕관
+  쓰임      보스를 깨면 선반에 놓인다
+  크기      폭 22cm
+  삼각형    600개 이하
+  프롬프트
+A complete small bronze crown with five pointed tips and five round amber gems, resting on a dark red cushion. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+
+================================================================
+G. 거울 도서관 (국어)  (6단계, 9개)
+================================================================
+남색과 은색. 혼자 떠드는 책들.
+
+[G01] 책나방
+  쓰임      도서관의 깨어난 생물
+  크기      폭 25cm
+  삼각형    1,200개 이하
+  프롬프트
+A cute fluffy moth whose wings are open book pages, silver and navy colors, round body, feathery antennae shaped like quill pens, wings spread. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[G02] 잉크 고양이
+  쓰임      도서관의 깨어난 생물
+  크기      키 22cm
+  삼각형    1,500개 이하
+  프롬프트
+A small kitten made of glossy dark blue ink, dripping tail tip, silver glowing eyes, round cheeks, sitting politely. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[G03] 진실의 검
+  쓰임      근거가 틀린 문장을 베는 검
+  크기      길이 75cm
+  삼각형    700개 이하
+  주의      손잡이 굵기는 지름 3~4cm로 맞춘다.
+  프롬프트
+A slim silver sword with a mirror-like blade, crossguard shaped like an open book, navy leather grip, a quill feather ornament at the pommel, blunt friendly design. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[G04] 문장 판
+  쓰임      날아오는 문장. 베는 대상.
+  크기      폭 60 x 높이 12cm
+  삼각형    150개 이하
+  주의      앞면을 비워 둔다. 문장은 코드로 띄운다.
+  프롬프트
+A long thin horizontal glass plate with a silver frame, blank dark blue surface, small paper tags at both ends. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[G05] 날아다니는 책
+  쓰임      떠드는 일반 적
+  크기      폭 30cm
+  삼각형    600개 이하
+  프롬프트
+A flying hardcover book with a mischievous face on its cover, pages flapping like wings, small silver fangs made of bookmarks, navy cover, playful. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[G06] 거짓말하는 책
+  쓰임      국어 지역 보스
+  크기      폭 150cm (펼친 크기)
+  삼각형    4,500개 이하
+  주의      양쪽 페이지를 비워 둔다.
+  프롬프트
+A gigantic open grimoire boss floating upright, two blank pages like a wide chest, a sly smiling mask in the center of the spine, long paper ribbon arms, silver chains, navy leather cover with cracked mirrors on it. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[G07] 거울 책장
+  쓰임      문 주변 장식. 구한 책이 꽂힌다.
+  크기      폭 60 x 높이 90cm
+  삼각형    1,200개 이하
+  주의      칸을 비워 둔다.
+  프롬프트
+A tall narrow bookshelf with empty shelves, silver frame, mirror panels on the back, navy wood, small crescent ornament at the top, flat back. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[G08] 깃펜
+  쓰임      빈칸을 채울 때 쓰는 도구
+  크기      길이 25cm
+  삼각형    300개 이하
+  프롬프트
+A large magical quill pen, silver and navy feather, glowing blue nib, comfortable thick grip. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[G09] 전리품 거울 책갈피
+  쓰임      보스를 깨면 벽에 걸린다
+  크기      높이 30cm
+  삼각형    400개 이하
+  프롬프트
+A large ornamental bookmark made of silver with a small oval mirror at the top, navy tassel at the bottom, flat back for wall mounting. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+
+================================================================
+H. 최종장 - 시계탑  (마지막, 5개)
+================================================================
+다섯 지역을 다 만든 뒤에 만든다.
+
+[H01] 크로노
+  쓰임      최종 상대. 안쓰러운 어른에 가깝다.
+  크기      키 170cm
+  삼각형    5,000개 이하
+  주의      무섭게 만들지 않는다. 팔다리를 움직이려면 리깅이 필요하다.
+  프롬프트
+A tall thin elderly clockmaker, long gray coat with stopped pocket watches hanging from it, silver hair, tired gentle face, one cracked round monocle, gloves, quiet and sad look, standing straight in A-pose with empty hands. Stylized low-poly game character, chunky faceted shapes, flat clean colors, matte surface, big readable silhouette, neutral pose, one single character, centered, plain background, no text, no ground plane.
+
+[H02] 크로노의 지팡이
+  쓰임      시간을 멈추는 지팡이
+  크기      길이 120cm
+  삼각형    700개 이하
+  프롬프트
+A tall dark metal staff, the top is a large clock ring with no hands, gray frozen crystal in the middle, simple elegant shape. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[H03] 시계탑
+  쓰임      방 가운데 솟는 미니어처 탑
+  크기      높이 120cm
+  삼각형    5,000개 이하
+  주의      꼭대기 시계판에 바늘을 붙이지 않는다.
+  프롬프트
+A magnificent fantasy clock tower miniature, five sections from bottom to top colored orange, teal, purple, bronze and navy, visible gears through open arches, large blank dial without hands at the top, pointed roof. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[H04] 거대 톱니
+  쓰임      마지막 문제를 풀면 한 칸 돈다
+  크기      지름 80cm
+  삼각형    800개 이하
+  주의      가운데에 축 구멍이 필요하다.
+  프롬프트
+A huge ancient brass gear, twelve thick teeth, round hole in the center, five empty gem sockets around the ring, worn golden surface. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+[H05] 시계탑 초침
+  쓰임      틱의 본래 모습
+  크기      길이 50cm
+  삼각형    300개 이하
+  프롬프트
+A slim elegant clock second hand, teal and copper metal, a tiny owl feather engraving near the tip, round axle hole at the base, gentle inner glow. Stylized low-poly game prop, chunky faceted shapes, flat clean colors, matte surface, subtle glowing accents, one single object, centered, plain background, no text, no letters, no ground plane.
+
+
+================================================================
+모델을 만들지 않아도 되는 것 (코드로 그림)
+================================================================
+
+  좌표판, 포물선 궤적, 식과 숫자, 고리, 가시 천장, 인수분해 블록,
+  벽 균열, 문 안쪽의 빛, 폭발과 반짝임, 전선과 전류, 안개와 모래,
+  메뉴 버튼, 체력과 별점 표시, 생물의 굳은 모습(회색 처리)
